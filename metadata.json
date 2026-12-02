@@ -1,0 +1,6 @@
+{
+  "name": "VoxScheduler - Voice AI Massage Booking",
+  "description": "Voice AI appointment scheduling system for solo massage therapists powered by Voximplant and Vapi WebRTC architecture.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

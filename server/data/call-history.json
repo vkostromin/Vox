@@ -1,0 +1,1806 @@
+[
+  {
+    "id": "call-voximplant-471788",
+    "provider": "voximplant",
+    "callerId": "web-caller-1788",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T23:04:31.788Z",
+    "durationSeconds": 15,
+    "webrtcData": {
+      "sessionId": "vox-1790377471788-k0ayu",
+      "token": "vox_tok_fkvjizkusl7_1790377471788",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.006
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "What is Elena open on Wednesday?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "For Wednesday, Sep 30, Elena is free from 9:00 to 18:00. Which time works best for your schedule?",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-30",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-30",
+            "isWorkingDay": true,
+            "rangeSummary": "from 9:00 to 18:00",
+            "ranges": [
+              {
+                "start": "09:00",
+                "end": "18:00"
+              }
+            ],
+            "message": "Elena is free from 9:00 to 18:00 on 2026-09-30 (19 open slots)."
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "OFFERED_TIMES",
+      "targetDate": "2026-09-30",
+      "dateLabel": "Wednesday, Sep 30",
+      "lastOfferedSlots": [
+        "09:00",
+        "09:30",
+        "10:00",
+        "10:30",
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30",
+        "14:00",
+        "14:30",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00"
+      ]
+    },
+    "endedAt": "2026-09-25T23:04:31.985Z"
+  },
+  {
+    "id": "call-voximplant-462686",
+    "provider": "voximplant",
+    "callerId": "web-caller-2686",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T23:04:22.686Z",
+    "durationSeconds": 15,
+    "webrtcData": {
+      "sessionId": "vox-1790377462686-vev3z",
+      "token": "vox_tok_im5tjp81gl7_1790377462686",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.006
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "I want to check slots on Tuesday",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "For Tuesday, Sep 29, Elena is free from 13:30 to 18:00. Which time works best for your schedule?",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-29",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-29",
+            "isWorkingDay": true,
+            "rangeSummary": "from 13:30 to 18:00",
+            "ranges": [
+              {
+                "start": "13:30",
+                "end": "18:00"
+              }
+            ],
+            "message": "Elena is free from 13:30 to 18:00 on 2026-09-29 (10 open slots)."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "do you have time in the afternoon on Tuesday?",
+        "timestamp": "00:02"
+      },
+      {
+        "sender": "assistant",
+        "text": "Yes, for Tuesday, Sep 29 in the afternoon, Elena is free from 13:30 to 16:30. Which time works best for you?",
+        "timestamp": "00:02",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-29",
+            "durationMinutes": 60,
+            "timeOfDay": "afternoon"
+          },
+          "result": {
+            "matchingSlots": [
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30"
+            ],
+            "rangeSummary": "from 13:30 to 16:30"
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "OFFERED_TIMES",
+      "targetDate": "2026-09-29",
+      "dateLabel": "Tuesday, Sep 29",
+      "lastOfferedSlots": [
+        "13:30",
+        "14:00",
+        "14:30",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00"
+      ]
+    },
+    "endedAt": "2026-09-25T23:04:26.479Z"
+  },
+  {
+    "id": "call-voximplant-881293",
+    "provider": "voximplant",
+    "callerId": "web-caller-1293",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T22:54:41.293Z",
+    "durationSeconds": 82,
+    "webrtcData": {
+      "sessionId": "vox-1790376881293-20yxc",
+      "token": "vox_tok_b856hfn4k2p_1790376881293",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.0328
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "yes I want the book",
+        "timestamp": "00:12"
+      },
+      {
+        "sender": "assistant",
+        "text": "I'd love to help you with that! What day were you hoping to come in, and is there a specific massage you'd like?",
+        "timestamp": "00:12"
+      },
+      {
+        "sender": "user",
+        "text": "just general",
+        "timestamp": "00:24"
+      },
+      {
+        "sender": "assistant",
+        "text": "Elena offers Swedish Relaxation ($85), Deep Tissue ($95), and Hot Stone therapy ($120). Would you like to check her open slots for today or tomorrow?",
+        "timestamp": "00:24"
+      },
+      {
+        "sender": "user",
+        "text": "I want for Tuesday",
+        "timestamp": "00:41"
+      },
+      {
+        "sender": "assistant",
+        "text": "For Tuesday, Sep 29, Elena has open slots at 11:30, 12:00, 12:30, 13:00. Which time works best for your schedule?",
+        "timestamp": "00:41",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-29",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-29",
+            "isWorkingDay": true,
+            "message": "Found 14 openings for Elena on 2026-09-29: 11:30, 12:00, 12:30, 13:00, 13:30."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "at 12:00 is fine",
+        "timestamp": "00:59"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're all set! I have booked a Swedish Relaxation Massage (60 min) with Elena on Tuesday, Sep 29 (2026-09-29) at 12:00 for Guest (7712). We look forward to seeing you at Serene Solitude!",
+        "timestamp": "00:59",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Guest (7712)",
+            "serviceId": "swedish-60",
+            "date": "2026-09-29",
+            "time": "12:00"
+          },
+          "result": {
+            "success": true,
+            "appointment": {
+              "id": "apt-943271",
+              "clientName": "Guest (7712)",
+              "clientPhone": "+1 (415) 890-7712",
+              "serviceId": "swedish-60",
+              "serviceName": "Swedish Relaxation Massage (60 min)",
+              "durationMinutes": 60,
+              "price": 85,
+              "date": "2026-09-29",
+              "time": "12:00",
+              "endTime": "13:00",
+              "status": "cancelled",
+              "notes": "Booked via Voice AI Assistant (VOXIMPLANT) | Cancelled: Rescheduled by caller in same call",
+              "bookedVia": "voice_ai_voximplant",
+              "callId": "call-voximplant-881293",
+              "createdAt": "2026-09-25T22:55:43.271Z"
+            }
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you",
+        "timestamp": "01:22"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "01:22",
+        "toolCall": {
+          "name": "hang_up",
+          "parameters": {
+            "reason": "farewell"
+          },
+          "result": {
+            "success": true,
+            "message": "Call terminated after farewell"
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "BOOKED",
+      "targetDate": "2026-09-29",
+      "dateLabel": "Tuesday, Sep 29",
+      "lastOfferedSlots": [],
+      "bookedAppointmentId": "apt-944963",
+      "targetTime": "12:00"
+    },
+    "bookingResult": {
+      "appointmentId": "apt-943271",
+      "serviceName": "Swedish Relaxation Massage (60 min)",
+      "date": "2026-09-29",
+      "time": "12:00"
+    },
+    "endedAt": "2026-09-25T22:56:03.840Z"
+  },
+  {
+    "id": "call-voximplant-819697",
+    "provider": "voximplant",
+    "callerId": "web-caller-9697",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T22:53:39.697Z",
+    "durationSeconds": 150,
+    "webrtcData": {
+      "sessionId": "vox-1790376819697-kte6v",
+      "token": "vox_tok_x74z561usx_1790376819697",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.06
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "yes I want book",
+        "timestamp": "00:11"
+      },
+      {
+        "sender": "assistant",
+        "text": "For tomorrow, Elena has open slots at 09:00, 09:30, 10:00, 10:30. Which time works best for your schedule?",
+        "timestamp": "00:11",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-26",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-26",
+            "isWorkingDay": true,
+            "message": "Found 19 openings for Elena on 2026-09-26: 09:00, 09:30, 10:00, 10:30, 11:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "I want next week Tuesday",
+        "timestamp": "00:26"
+      },
+      {
+        "sender": "assistant",
+        "text": "For Tuesday, Sep 29, Elena has open slots at 11:30, 12:00, 12:30, 13:00. Which time works best for your schedule?",
+        "timestamp": "00:26",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-29",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-29",
+            "isWorkingDay": true,
+            "message": "Found 14 openings for Elena on 2026-09-29: 11:30, 12:00, 12:30, 13:00, 13:30."
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "OFFERED_TIMES",
+      "lastOfferedSlots": [
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30",
+        "14:00",
+        "14:30",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00"
+      ],
+      "targetDate": "2026-09-29",
+      "dateLabel": "Tuesday, Sep 29"
+    },
+    "endedAt": "2026-09-25T22:56:09.720Z"
+  },
+  {
+    "id": "call-voximplant-770247",
+    "provider": "voximplant",
+    "callerId": "web-caller-0247",
+    "callerPhone": "+1 (415) 555-0182",
+    "status": "ended",
+    "startedAt": "2026-09-25T22:52:50.247Z",
+    "durationSeconds": 15,
+    "webrtcData": {
+      "sessionId": "vox-1790376770247-lt7q4",
+      "token": "vox_tok_nwuvcoq2p0d_1790376770247",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.006
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "what openings do you have tomorrow?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "For tomorrow, Elena has open slots at 09:00, 09:30, 10:00, 10:30. Which time works best for your schedule?",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-26",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-26",
+            "isWorkingDay": true,
+            "message": "Found 19 openings for Elena on 2026-09-26: 09:00, 09:30, 10:00, 10:30, 11:00."
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "OFFERED_TIMES",
+      "targetDate": "2026-09-26",
+      "dateLabel": "tomorrow",
+      "lastOfferedSlots": [
+        "09:00",
+        "09:30",
+        "10:00",
+        "10:30",
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30",
+        "14:00",
+        "14:30",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00"
+      ]
+    },
+    "endedAt": "2026-09-25T22:52:52.760Z"
+  },
+  {
+    "id": "call-voximplant-758004",
+    "provider": "voximplant",
+    "callerId": "web-caller-8004",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T22:52:38.004Z",
+    "durationSeconds": 3,
+    "webrtcData": {
+      "sessionId": "vox-1790376758004-guqga",
+      "token": "vox_tok_4ni7bw4sqkn_1790376758004",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.0012
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "yes I want to book for Tuesday",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "For Tuesday, Sep 29, Elena has open slots at 09:00, 09:30, 10:00, 10:30. Which time works best for your schedule?",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-29",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-29",
+            "isWorkingDay": true,
+            "message": "Found 19 openings for Elena on 2026-09-29: 09:00, 09:30, 10:00, 10:30, 11:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "let reserve on 10:00",
+        "timestamp": "00:02"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're all set! I have booked a Swedish Relaxation Massage (60 min) with Elena on Tuesday, Sep 29 (2026-09-29) at 10:00 for Guest (7712). We look forward to seeing you at Serene Solitude!",
+        "timestamp": "00:02",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Guest (7712)",
+            "serviceId": "swedish-60",
+            "date": "2026-09-29",
+            "time": "10:00"
+          },
+          "result": {
+            "success": true,
+            "appointment": {
+              "id": "apt-761497",
+              "clientName": "Guest (7712)",
+              "clientPhone": "+1 (415) 890-7712",
+              "serviceId": "swedish-60",
+              "serviceName": "Swedish Relaxation Massage (60 min)",
+              "durationMinutes": 60,
+              "price": 85,
+              "date": "2026-09-29",
+              "time": "10:00",
+              "endTime": "11:00",
+              "status": "confirmed",
+              "notes": "Booked via Voice AI Assistant (VOXIMPLANT)",
+              "bookedVia": "voice_ai_voximplant",
+              "callId": "call-voximplant-758004",
+              "createdAt": "2026-09-25T22:52:41.497Z"
+            }
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you bye",
+        "timestamp": "00:03"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:03",
+        "toolCall": {
+          "name": "hang_up",
+          "parameters": {
+            "reason": "farewell"
+          },
+          "result": {
+            "success": true,
+            "message": "Call terminated after farewell"
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "BOOKED",
+      "targetDate": "2026-09-29",
+      "dateLabel": "Tuesday, Sep 29",
+      "lastOfferedSlots": [],
+      "bookedAppointmentId": "apt-761497",
+      "targetTime": "10:00"
+    },
+    "bookingResult": {
+      "appointmentId": "apt-761497",
+      "serviceName": "Swedish Relaxation Massage (60 min)",
+      "date": "2026-09-29",
+      "time": "10:00"
+    },
+    "endedAt": "2026-09-25T22:52:41.501Z"
+  },
+  {
+    "id": "call-voximplant-732088",
+    "provider": "voximplant",
+    "callerId": "web-caller-2088",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T22:52:12.088Z",
+    "durationSeconds": 5,
+    "webrtcData": {
+      "sessionId": "vox-1790376732088-pdp0h",
+      "token": "vox_tok_4t1suddanei_1790376732088",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.002
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "yes I want to book for Tuesday",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "For tomorrow, Elena has open slots at 17:30, 18:00. Which time works best for your schedule?",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-23",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-23",
+            "isWorkingDay": true,
+            "message": "Found 2 openings for Elena on 2026-09-23: 17:30, 18:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "let reserve on 10:00",
+        "timestamp": "00:02"
+      },
+      {
+        "sender": "assistant",
+        "text": "That slot at 10:00 is occupied. However, Elena has openings on tomorrow at: 17:30, 18:00. Would any of those suit you?",
+        "timestamp": "00:02",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-23",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-23",
+            "isWorkingDay": true,
+            "message": "Found 2 openings for Elena on 2026-09-23: 17:30, 18:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you bye",
+        "timestamp": "00:05"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:05",
+        "toolCall": {
+          "name": "hang_up",
+          "parameters": {
+            "reason": "farewell"
+          },
+          "result": {
+            "success": true,
+            "message": "Call terminated after farewell"
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "OFFERED_TIMES",
+      "lastOfferedSlots": [
+        "17:30",
+        "18:00"
+      ]
+    },
+    "endedAt": "2026-09-25T22:52:17.102Z"
+  },
+  {
+    "id": "call-voximplant-160603",
+    "provider": "voximplant",
+    "callerId": "web-caller-0603",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-25T22:42:40.603Z",
+    "durationSeconds": 153,
+    "webrtcData": {
+      "sessionId": "vox-1790376160603-sqziw",
+      "token": "vox_tok_vynoao36jyo_1790376160603",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.0612
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "yes I want to book for Tuesday",
+        "timestamp": "00:15"
+      },
+      {
+        "sender": "assistant",
+        "text": "For tomorrow, Elena has open slots at 09:00, 09:30, 10:00, 17:30. Which time works best for your schedule?",
+        "timestamp": "00:15",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-23",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-23",
+            "isWorkingDay": true,
+            "message": "Found 5 openings for Elena on 2026-09-23: 09:00, 09:30, 10:00, 17:30, 18:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "I need the",
+        "timestamp": "00:28"
+      },
+      {
+        "sender": "assistant",
+        "text": "Elena has slots open at 11:30, 12:00, 12:30 on tomorrow. Would you like to reserve one of those?",
+        "timestamp": "00:28"
+      },
+      {
+        "sender": "user",
+        "text": "not tomorrow I want in Tuesday",
+        "timestamp": "00:42"
+      },
+      {
+        "sender": "assistant",
+        "text": "For tomorrow, Elena has open slots at 09:00, 09:30, 10:00, 17:30. Which time works best for your schedule?",
+        "timestamp": "00:42",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-23",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-23",
+            "isWorkingDay": true,
+            "message": "Found 5 openings for Elena on 2026-09-23: 09:00, 09:30, 10:00, 17:30, 18:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "I want it",
+        "timestamp": "00:56"
+      },
+      {
+        "sender": "assistant",
+        "text": "For 2026-09-22, Elena has open slots at 11:30, 12:00, 12:30, 16:00. Which time works best for your schedule?",
+        "timestamp": "00:56",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-22"
+          },
+          "result": {
+            "availableSlots": [
+              "11:30",
+              "12:00",
+              "12:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-22",
+            "isWorkingDay": true,
+            "message": "Found 8 openings for Elena on 2026-09-22: 11:30, 12:00, 12:30, 16:00, 16:30."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "22 of September is in the past",
+        "timestamp": "01:17"
+      },
+      {
+        "sender": "assistant",
+        "text": "Elena has slots open at 11:30, 12:00, 12:30 on tomorrow. Would you like to reserve one of those?",
+        "timestamp": "01:17"
+      },
+      {
+        "sender": "user",
+        "text": "okay let",
+        "timestamp": "01:33"
+      },
+      {
+        "sender": "assistant",
+        "text": "Elena has slots open at 11:30, 12:00, 12:30 on tomorrow. Would you like to reserve one of those?",
+        "timestamp": "01:33"
+      },
+      {
+        "sender": "user",
+        "text": "let reserve on 12:30",
+        "timestamp": "01:48"
+      },
+      {
+        "sender": "assistant",
+        "text": "That slot is currently occupied. Elena has openings on that date at 09:00, 09:30, 10:00. Would one of those work?",
+        "timestamp": "01:48",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-23"
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-23",
+            "isWorkingDay": true,
+            "message": "Found 5 openings for Elena on 2026-09-23: 09:00, 09:30, 10:00, 17:30, 18:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "let at 10:00",
+        "timestamp": "02:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're all set! I have booked a Swedish Relaxation Massage (60 min) with Elena on tomorrow (2026-09-23) at 10:00 for Guest (7712). We look forward to seeing you at Serene Solitude!",
+        "timestamp": "02:00",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Guest (7712)",
+            "serviceId": "swedish-60",
+            "date": "2026-09-23",
+            "time": "10:00"
+          },
+          "result": {
+            "success": true,
+            "appointment": {
+              "id": "apt-282785",
+              "clientName": "Guest (7712)",
+              "clientPhone": "+1 (415) 890-7712",
+              "serviceId": "swedish-60",
+              "serviceName": "Swedish Relaxation Massage (60 min)",
+              "durationMinutes": 60,
+              "price": 85,
+              "date": "2026-09-23",
+              "time": "10:00",
+              "endTime": "11:00",
+              "status": "confirmed",
+              "notes": "Booked via Voice AI Assistant (VOXIMPLANT)",
+              "bookedVia": "voice_ai_voximplant",
+              "callId": "call-voximplant-160603",
+              "createdAt": "2026-09-25T22:44:42.785Z"
+            }
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you bye",
+        "timestamp": "02:33"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "02:33",
+        "toolCall": {
+          "name": "hang_up",
+          "parameters": {
+            "reason": "farewell"
+          },
+          "result": {
+            "success": true,
+            "message": "Call terminated after farewell"
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "BOOKED",
+      "lastOfferedSlots": [],
+      "targetDate": "2026-09-23",
+      "dateLabel": "tomorrow",
+      "bookedAppointmentId": "apt-282785",
+      "targetTime": "10:00"
+    },
+    "bookingResult": {
+      "appointmentId": "apt-282785",
+      "serviceName": "Swedish Relaxation Massage (60 min)",
+      "date": "2026-09-23",
+      "time": "10:00"
+    },
+    "endedAt": "2026-09-25T22:45:13.759Z"
+  },
+  {
+    "id": "call-voximplant-032458",
+    "provider": "voximplant",
+    "callerId": "web-caller-2458",
+    "callerPhone": "+1 (415) 555-0199",
+    "status": "ended",
+    "startedAt": "2026-09-23T20:23:52.458Z",
+    "durationSeconds": 0,
+    "webrtcData": {
+      "sessionId": "vox-1790195032458-2yys0",
+      "token": "vox_tok_e6q1g3ov0j_1790195032458",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "⏱️ [Caller silent for 20+ seconds]",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "It seems we've been silent for over 20 seconds. Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "hang_up",
+          "parameters": {
+            "reason": "caller_silent_20s"
+          },
+          "result": {
+            "success": true,
+            "message": "Call terminated due to 20-second caller silence timeout"
+          }
+        }
+      }
+    ],
+    "endedAt": "2026-09-23T20:23:52.461Z"
+  },
+  {
+    "id": "call-voximplant-029939",
+    "provider": "voximplant",
+    "callerId": "web-caller-9940",
+    "callerPhone": "+1 (415) 555-0199",
+    "status": "ended",
+    "startedAt": "2026-09-23T20:23:49.939Z",
+    "durationSeconds": 0,
+    "webrtcData": {
+      "sessionId": "vox-1790195029940-mrfjz",
+      "token": "vox_tok_zbbdb6x6utc_1790195029940",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "Thank you so much, goodbye!",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "hang_up",
+          "parameters": {
+            "reason": "farewell"
+          },
+          "result": {
+            "success": true,
+            "message": "Call terminated after farewell"
+          }
+        }
+      }
+    ],
+    "dialogueState": {
+      "stage": "GREETED"
+    },
+    "endedAt": "2026-09-23T20:23:52.453Z"
+  },
+  {
+    "id": "call-voximplant-403526",
+    "provider": "voximplant",
+    "callerId": "web-caller-3526",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-23T20:13:23.526Z",
+    "durationSeconds": 49,
+    "webrtcData": {
+      "sessionId": "vox-1790194403526-8tfhq",
+      "token": "vox_tok_zyoru6tnd69_1790194403526",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.0196
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "oh yes I haven't booked for Friday morning",
+        "timestamp": "00:13"
+      },
+      {
+        "sender": "assistant",
+        "text": "Yes, for this Friday in the morning, Elena has openings at 10:30, 11:00, 11:30. Which time works best for you?",
+        "timestamp": "00:13",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-25",
+            "durationMinutes": 60
+          },
+          "result": {
+            "matchingSlots": [
+              "10:30",
+              "11:00",
+              "11:30"
+            ]
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "all of them for me best is 11",
+        "timestamp": "00:28"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're all set! I have booked a Swedish Relaxation Massage (60 min) with Elena on this Friday (2026-09-25) at 11:00 for Guest (7712). We look forward to seeing you at Serene Solitude!",
+        "timestamp": "00:28",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Guest (7712)",
+            "serviceId": "swedish-60",
+            "date": "2026-09-25",
+            "time": "11:00"
+          },
+          "result": {
+            "success": true,
+            "appointment": {
+              "id": "apt-433027",
+              "clientName": "Guest (7712)",
+              "clientPhone": "+1 (415) 890-7712",
+              "serviceId": "swedish-60",
+              "serviceName": "Swedish Relaxation Massage (60 min)",
+              "durationMinutes": 60,
+              "price": 85,
+              "date": "2026-09-25",
+              "time": "11:00",
+              "endTime": "12:00",
+              "status": "confirmed",
+              "notes": "Booked via Voice AI Assistant (VOXIMPLANT)",
+              "bookedVia": "voice_ai_voximplant",
+              "callId": "call-voximplant-403526",
+              "createdAt": "2026-09-23T20:13:53.027Z"
+            }
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you bye",
+        "timestamp": "00:49"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:49"
+      }
+    ],
+    "dialogueState": {
+      "stage": "BOOKED",
+      "targetDate": "2026-09-25",
+      "dateLabel": "this Friday",
+      "lastOfferedSlots": [],
+      "bookedAppointmentId": "apt-433027",
+      "targetTime": "11:00"
+    },
+    "bookingResult": {
+      "appointmentId": "apt-433027",
+      "serviceName": "Swedish Relaxation Massage (60 min)",
+      "date": "2026-09-25",
+      "time": "11:00"
+    },
+    "endedAt": "2026-09-23T20:14:12.945Z"
+  },
+  {
+    "id": "call-vapi-306893",
+    "provider": "vapi",
+    "callerId": "web-caller-6893",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-23T20:11:46.893Z",
+    "durationSeconds": 2,
+    "webrtcData": {
+      "sessionId": "vapi-1790194306893-vs7mg",
+      "token": "vapi_tok_1xlcsfdbos2",
+      "endpoint": "https://api.vapi.ai/call/web",
+      "applicationName": "vapi-appointment-scheduler-master",
+      "roomUrl": "https://vapi.daily.co/voxscheduler-room-call-vapi-306893"
+    },
+    "metrics": {
+      "latencyMs": 340,
+      "packetLossPct": 0.4,
+      "audioCodec": "Opus 48kHz (Daily.co RTC)",
+      "estimatedCost": 0.0032
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "Can I book tomorrow at 15:00 please?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "That slot at 15:00 is occupied. However, Elena has openings on tomorrow at: 09:00, 09:30, 10:00. Would any of those suit you?",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-23",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-23",
+            "isWorkingDay": true,
+            "message": "Found 5 openings for Elena on 2026-09-23: 09:00, 09:30, 10:00, 17:30, 18:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "Perfect, thank you! Bye bye!",
+        "timestamp": "00:02"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:02"
+      }
+    ],
+    "dialogueState": {
+      "stage": "GREETED",
+      "targetDate": "2026-09-23",
+      "dateLabel": "tomorrow"
+    },
+    "endedAt": "2026-09-23T20:11:51.910Z"
+  },
+  {
+    "id": "call-voximplant-304376",
+    "provider": "voximplant",
+    "callerId": "web-caller-4376",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-23T20:11:44.376Z",
+    "durationSeconds": 0,
+    "webrtcData": {
+      "sessionId": "vox-1790194304376-xro25",
+      "token": "vox_tok_qwbbbqx4prb_1790194304376",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "Thank you so much, bye!",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:00"
+      }
+    ],
+    "dialogueState": {
+      "stage": "GREETED"
+    },
+    "endedAt": "2026-09-23T20:11:46.885Z"
+  },
+  {
+    "id": "call-voximplant-940131",
+    "provider": "voximplant",
+    "callerId": "web-caller-0131",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-23T20:05:40.131Z",
+    "durationSeconds": 50,
+    "webrtcData": {
+      "sessionId": "vox-1790193940131-jkuhs",
+      "token": "vox_tok_ipxg7soi0fm_1790193940131",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0.02
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "yes I want to book for Friday",
+        "timestamp": "00:12"
+      },
+      {
+        "sender": "assistant",
+        "text": "For this Friday, Elena has open slots at 09:00, 09:30, 10:00, 10:30. Which time works best for your schedule?",
+        "timestamp": "00:12",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "date": "2026-09-25",
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00"
+            ],
+            "date": "2026-09-25",
+            "isWorkingDay": true,
+            "message": "Found 14 openings for Elena on 2026-09-25: 09:00, 09:30, 10:00, 10:30, 11:00."
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "let the 9:00",
+        "timestamp": "00:29"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're all set! I have booked a Swedish Relaxation Massage (60 min) with Elena on this Friday (2026-09-25) at 09:00 for Guest (7712). We look forward to seeing you at Serene Solitude!",
+        "timestamp": "00:29",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Guest (7712)",
+            "serviceId": "swedish-60",
+            "date": "2026-09-25",
+            "time": "09:00"
+          },
+          "result": {
+            "success": true,
+            "appointment": {
+              "id": "apt-970394",
+              "clientName": "Guest (7712)",
+              "clientPhone": "+1 (415) 890-7712",
+              "serviceId": "swedish-60",
+              "serviceName": "Swedish Relaxation Massage (60 min)",
+              "durationMinutes": 60,
+              "price": 85,
+              "date": "2026-09-25",
+              "time": "09:00",
+              "endTime": "10:00",
+              "status": "confirmed",
+              "notes": "Booked via Voice AI Assistant (VOXIMPLANT)",
+              "bookedVia": "voice_ai_voximplant",
+              "callId": "call-voximplant-940131",
+              "createdAt": "2026-09-23T20:06:10.394Z"
+            }
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you bye",
+        "timestamp": "00:50"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:50"
+      }
+    ],
+    "dialogueState": {
+      "stage": "BOOKED",
+      "targetDate": "2026-09-25",
+      "dateLabel": "this Friday",
+      "lastOfferedSlots": [],
+      "bookedAppointmentId": "apt-970394",
+      "targetTime": "09:00"
+    },
+    "bookingResult": {
+      "appointmentId": "apt-970394",
+      "serviceName": "Swedish Relaxation Massage (60 min)",
+      "date": "2026-09-25",
+      "time": "09:00"
+    },
+    "endedAt": "2026-09-23T20:06:30.929Z"
+  },
+  {
+    "id": "call-voximplant-994766",
+    "provider": "voximplant",
+    "callerId": "web-caller-4766",
+    "callerPhone": "+1 (415) 890-7712",
+    "status": "ended",
+    "startedAt": "2026-09-22T21:36:34.766Z",
+    "durationSeconds": 0,
+    "webrtcData": {
+      "sessionId": "vox-1790112994766-logkf",
+      "token": "vox_tok_5ogujin8f5h_1790112994766",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "appointment.vldmr.n8.voximplant.com",
+      "ruleId": "3841106"
+    },
+    "metrics": {
+      "latencyMs": 145,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD (Voximplant Low-Jitter)",
+      "estimatedCost": 0
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude! I'm Elena's voice assistant. Are you looking to book an appointment or check our massage rates?",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "user",
+        "text": "I want to book for tomorrow at 14:00",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're all set! I have booked a Swedish Relaxation Massage (60 min) with Elena on tomorrow (2026-09-23) at 14:00 for Guest (7712). We look forward to seeing you at Serene Solitude!",
+        "timestamp": "00:00",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Guest (7712)",
+            "serviceId": "swedish-60",
+            "date": "2026-09-23",
+            "time": "14:00"
+          },
+          "result": {
+            "success": true,
+            "appointment": {
+              "id": "apt-995117",
+              "clientName": "Guest (7712)",
+              "clientPhone": "+1 (415) 890-7712",
+              "serviceId": "swedish-60",
+              "serviceName": "Swedish Relaxation Massage (60 min)",
+              "durationMinutes": 60,
+              "price": 85,
+              "date": "2026-09-23",
+              "time": "14:00",
+              "endTime": "15:00",
+              "status": "confirmed",
+              "notes": "Booked via Voice AI Assistant (VOXIMPLANT)",
+              "bookedVia": "voice_ai_voximplant",
+              "callId": "call-voximplant-994766",
+              "createdAt": "2026-09-22T21:36:35.117Z"
+            }
+          }
+        }
+      },
+      {
+        "sender": "user",
+        "text": "okay thank you bye",
+        "timestamp": "00:00"
+      },
+      {
+        "sender": "assistant",
+        "text": "You're very welcome! Thank you for calling Serene Solitude. Have a wonderful day, goodbye!",
+        "timestamp": "00:00"
+      }
+    ],
+    "dialogueState": {
+      "stage": "BOOKED",
+      "targetDate": "2026-09-23",
+      "dateLabel": "tomorrow",
+      "lastOfferedSlots": [],
+      "bookedAppointmentId": "apt-995117",
+      "targetTime": "14:00"
+    },
+    "bookingResult": {
+      "appointmentId": "apt-995117",
+      "serviceName": "Swedish Relaxation Massage (60 min)",
+      "date": "2026-09-23",
+      "time": "14:00"
+    },
+    "endedAt": "2026-09-22T21:36:35.126Z"
+  },
+  {
+    "id": "call-vox-8910",
+    "provider": "voximplant",
+    "callerId": "web-client-marcus",
+    "callerPhone": "+1 (415) 302-8491",
+    "status": "ended",
+    "startedAt": "2026-09-22T19:36:27.181Z",
+    "endedAt": "2026-09-22T19:39:42.181Z",
+    "durationSeconds": 195,
+    "webrtcData": {
+      "sessionId": "vox-sess-8910",
+      "token": "vxtok_live_demo_982348",
+      "endpoint": "rtc-us-east.voximplant.com",
+      "applicationName": "massage-scheduler.account.voximplant.com",
+      "ruleId": "voice_ai_scenario_rule_1"
+    },
+    "metrics": {
+      "latencyMs": 142,
+      "packetLossPct": 0,
+      "audioCodec": "Opus 48kHz HD",
+      "estimatedCost": 0.078
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hello, thank you for calling Serene Solitude Massage! I'm Elena's voice assistant. How can I help you today?",
+        "timestamp": "00:02"
+      },
+      {
+        "sender": "user",
+        "text": "Hi, I have terrible shoulder tension. Do you do deep tissue massages?",
+        "timestamp": "00:08"
+      },
+      {
+        "sender": "assistant",
+        "text": "Yes, Elena specializes in Deep Tissue and Trigger Point therapy. We offer 60-minute sessions for $95 or 90-minute sessions for $140. Which one were you thinking?",
+        "timestamp": "00:15"
+      },
+      {
+        "sender": "user",
+        "text": "Let's do 60 minutes today at 10 AM.",
+        "timestamp": "00:23"
+      },
+      {
+        "sender": "assistant",
+        "text": "I have booked a 60-minute Deep Tissue session with Elena for today at 10:00 AM under Marcus Cole. You'll receive an SMS confirmation. See you soon!",
+        "timestamp": "00:32",
+        "toolCall": {
+          "name": "book_appointment",
+          "parameters": {
+            "clientName": "Marcus Cole",
+            "serviceId": "deep-tissue-60",
+            "date": "2026-09-22",
+            "time": "10:00"
+          },
+          "result": {
+            "success": true,
+            "appointmentId": "apt-101"
+          }
+        }
+      }
+    ],
+    "bookingResult": {
+      "appointmentId": "apt-101",
+      "serviceName": "Deep Tissue & Trigger Point (60 min)",
+      "date": "2026-09-22",
+      "time": "10:00"
+    }
+  },
+  {
+    "id": "call-vapi-7621",
+    "provider": "vapi",
+    "callerId": "web-client-david",
+    "callerPhone": "+1 (415) 448-1290",
+    "status": "ended",
+    "startedAt": "2026-09-22T16:36:27.181Z",
+    "endedAt": "2026-09-22T16:40:27.181Z",
+    "durationSeconds": 240,
+    "webrtcData": {
+      "sessionId": "vapi-sess-7621",
+      "token": "vapi_pub_live_demo_98231",
+      "endpoint": "sip.vapi.ai:5060",
+      "applicationName": "vapi-assistant-appointment-booking",
+      "roomUrl": "https://vapi.daily.co/vapi-massage-room-7621"
+    },
+    "metrics": {
+      "latencyMs": 385,
+      "packetLossPct": 0.8,
+      "audioCodec": "Opus 48kHz (Daily.co WebRTC)",
+      "estimatedCost": 0.38
+    },
+    "transcripts": [
+      {
+        "sender": "assistant",
+        "text": "Hi! Thanks for calling Elena Vance's massage studio. How can I assist you?",
+        "timestamp": "00:03"
+      },
+      {
+        "sender": "user",
+        "text": "I'm running a half-marathon and need sports therapy tomorrow morning.",
+        "timestamp": "00:10"
+      },
+      {
+        "sender": "assistant",
+        "text": "Elena has an opening tomorrow for Sports Recovery at 11:30 AM. Would you like me to reserve that for you?",
+        "timestamp": "00:18",
+        "toolCall": {
+          "name": "check_availability",
+          "parameters": {
+            "durationMinutes": 60
+          },
+          "result": {
+            "availableSlots": [
+              "11:30",
+              "15:00",
+              "17:30"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
