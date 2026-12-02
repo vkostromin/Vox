@@ -209,7 +209,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
                 type="text"
                 value={accountId}
                 onChange={(e) => setAccountId(e.target.value)}
-                placeholder="e.g. 123456 or voooova"
+                placeholder="e.g. 123456 or your_account_name"
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-slate-900 focus:ring-2 focus:ring-emerald-500 font-mono text-xs"
               />
             </div>

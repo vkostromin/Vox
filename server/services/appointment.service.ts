@@ -8,16 +8,16 @@ const APPOINTMENTS_FILE = path.join(DATA_DIR, 'appointments.json');
 export class AppointmentService {
   private masterProfile: MasterProfile = {
     id: 'master-elena',
-    name: 'Elena Vance, LMT',
-    title: 'Licensed Massage Therapist & Bodywork Specialist',
-    studioName: 'Serene Solitude Massage & Wellness',
+    name: process.env.PRACTITIONER_NAME || 'Elena Vance, LMT',
+    title: process.env.PRACTITIONER_TITLE || 'Licensed Massage Therapist & Bodywork Specialist',
+    studioName: process.env.STUDIO_NAME || 'Serene Solitude Massage & Wellness',
     bio: 'Solo private practice specializing in neuromuscular trigger point therapy, restorative Swedish massage, and sports injury rehabilitation.',
-    address: '450 Sutter St, Suite 820, San Francisco, CA',
+    address: process.env.STUDIO_ADDRESS || '450 Sutter St, Suite 820, San Francisco, CA',
     workingDays: [1, 2, 3, 4, 5, 6], // Mon-Sat
-    startHour: '09:00',
-    endHour: '19:00',
-    bufferMinutes: 15,
-    phone: '+1 (415) 890-3421',
+    startHour: process.env.WORKING_START_HOUR || '09:00',
+    endHour: process.env.WORKING_END_HOUR || '19:00',
+    bufferMinutes: Number(process.env.BUFFER_MINUTES) || 15,
+    phone: process.env.STUDIO_PHONE || '+1 (415) 555-0100',
     services: [
       {
         id: 'swedish-60',

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { Request, Response } from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
@@ -10,7 +11,7 @@ import { ProviderType } from './server/types.js';
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json());
 
@@ -27,7 +28,8 @@ async function startServer() {
     res.json({
       status: 'ok',
       service: 'VoxScheduler Voice AI Backend',
-      activeMaster: 'Elena Vance, LMT',
+      activeMaster: appointmentService.getProfile().name,
+      appUrl: process.env.APP_URL || `${req.protocol}://${req.get('host')}`,
       time: new Date().toISOString()
     });
   });
@@ -250,6 +252,52 @@ async function startServer() {
       comparison,
       calculation
     });
+  });
+
+  // --- ASSISTANT TOOL WEBHOOK (for VoxEngine / External AI) ---
+  app.post('/api/assistant/tools', (req: Request, res: Response) => {
+    const { name, arguments: args = {}, callId } = req.body || {};
+    if (name === 'check_availability') {
+      const targetDate = args.date || new Date().toISOString().split('T')[0];
+      return res.json(appointmentService.checkAvailability(targetDate, args.durationMinutes || 60));
+    }
+    if (name === 'book_appointment') {
+      const result = appointmentService.bookAppointment({
+        clientName: args.clientName || 'Voice Guest',
+        clientPhone: args.clientPhone || '+1 (415) 555-0199',
+        serviceId: args.serviceId || 'swedish-60',
+        date: args.date || new Date().toISOString().split('T')[0],
+        time: args.time || '10:00',
+        notes: args.notes || 'Booked via VoxEngine tool webhook',
+        bookedVia: 'voice_ai_voximplant',
+        callId
+      });
+      return res.status(result.success ? 200 : 409).json(result);
+    }
+    if (name === 'get_services_and_pricing') {
+      const services = appointmentService.getServices();
+      return res.json({ count: services.length, services });
+    }
+    if (name === 'hang_up') {
+      return res.json({ success: true, status: 'disconnected', reason: args.reason || 'farewell' });
+    }
+    return res.status(400).json({ error: `Unknown tool: ${String(name || '')}` });
+  });
+
+  // Guarantee /api/* routes always return JSON and never fall through to SPA HTML
+  app.use('/api', (req: Request, res: Response) => {
+    res.status(404).json({ error: `API route not found: ${req.method} ${req.originalUrl}` });
+  });
+
+  // Global JSON error handler for API requests
+  app.use((err: any, req: Request, res: Response, next: express.NextFunction) => {
+    if (req.path.startsWith('/api')) {
+      console.error('[API Error]', err);
+      return res.status(err?.status || 500).json({
+        error: err?.message || 'Internal server error'
+      });
+    }
+    return next(err);
   });
 
   // --- VITE MIDDLEWARE SETUP ---

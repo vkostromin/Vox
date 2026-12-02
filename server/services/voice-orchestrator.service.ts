@@ -3,13 +3,15 @@ import path from 'path';
 import { CallSession, ProviderType } from '../types.js';
 import { appointmentService } from './appointment.service.js';
 import { sessionLimitsService } from './session-limits.service.js';
-import { voximplantService } from './voximplant.service.js';
+import { voximplantService, VoximplantService } from './voximplant.service.js';
 import { GoogleGenAI, Type, FunctionDeclaration } from '@google/genai';
 
 const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
 const CALLS_FILE = path.join(DATA_DIR, 'call-history.json');
 
 export class VoiceOrchestratorService {
+  private static readonly VAPI_ENDPOINT = 'https://api.vapi.ai/call/web';
+
   private activeCalls = new Map<string, CallSession>();
   private completedCalls: CallSession[] = [];
   private aiClient: GoogleGenAI | null = null;
@@ -83,9 +85,11 @@ export class VoiceOrchestratorService {
         webrtcData: {
           sessionId: 'vox-sess-8910',
           token: 'vxtok_live_demo_982348',
-          endpoint: 'rtc-us-east.voximplant.com',
-          applicationName: 'massage-scheduler.account.voximplant.com',
-          ruleId: 'voice_ai_scenario_rule_1'
+          endpoint: VoximplantService.ENDPOINT,
+          applicationName: process.env.VOXIMPLANT_APP_NAME
+            ? `${process.env.VOXIMPLANT_APP_NAME}.account.voximplant.com`
+            : 'massage-scheduler.account.voximplant.com',
+          ruleId: process.env.VOXIMPLANT_RULE_ID || 'voice_ai_scenario_rule_1'
         },
         metrics: {
           latencyMs: 142,
@@ -216,7 +220,7 @@ export class VoiceOrchestratorService {
       webrtcData = {
         sessionId: `vox-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
         token: `vox_tok_${Math.random().toString(36).substring(2, 15)}_${Date.now()}`,
-        endpoint: 'rtc-us-east.voximplant.com',
+        endpoint: VoximplantService.ENDPOINT,
         applicationName,
         ruleId: cfg.ruleId || process.env.VOXIMPLANT_RULE_ID || 'optional_default_rule'
       };
@@ -231,8 +235,8 @@ export class VoiceOrchestratorService {
       webrtcData = {
         sessionId: `vapi-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
         token: process.env.VAPI_API_KEY || `vapi_tok_${Math.random().toString(36).substring(2, 15)}`,
-        endpoint: 'https://api.vapi.ai/call/web',
-        applicationName: 'vapi-appointment-scheduler-master',
+        endpoint: VoiceOrchestratorService.VAPI_ENDPOINT,
+        applicationName: process.env.VAPI_APP_NAME || 'vapi-appointment-scheduler-master',
         roomUrl: `https://vapi.daily.co/voxscheduler-room-${callId}`
       };
       initialMetrics = {
@@ -247,7 +251,7 @@ export class VoiceOrchestratorService {
       id: callId,
       provider: params.provider,
       callerId: params.callerId || `web-caller-${Date.now().toString().slice(-4)}`,
-      callerPhone: params.callerPhone || '+1 (415) 555-0182',
+      callerPhone: params.callerPhone || process.env.DEFAULT_CALLER_PHONE || '+1 (415) 555-0182',
       status: 'connected',
       startedAt: now,
       durationSeconds: 0,
@@ -690,7 +694,7 @@ CRITICAL DATE & AVAILABILITY RULES:
     }));
 
     const response = await this.aiClient.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
       contents,
       config: {
         systemInstruction,

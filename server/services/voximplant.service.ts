@@ -15,11 +15,13 @@ export interface VoximplantRuleInfo {
 }
 
 export class VoximplantService {
+  public static readonly ENDPOINT = 'rtc-us-east.voximplant.com';
+
   private config: VoximplantConfig = {
     accountId: process.env.VOXIMPLANT_ACCOUNT_ID || '',
     apiKey: process.env.VOXIMPLANT_API_KEY || '',
-    appName: process.env.VOXIMPLANT_APP_NAME || 'appointment.vldmr.voximplant.com',
-    ruleId: process.env.VOXIMPLANT_RULE_ID || '3841106'
+    appName: process.env.VOXIMPLANT_APP_NAME || 'massage-scheduler',
+    ruleId: process.env.VOXIMPLANT_RULE_ID || ''
   };
 
   public getConfig(): VoximplantConfig {

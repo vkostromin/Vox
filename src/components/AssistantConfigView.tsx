@@ -27,7 +27,7 @@ export const AssistantConfigView: React.FC<AssistantConfigViewProps> = ({
   const [testHangUpReason, setTestHangUpReason] = useState('farewell');
   const [testDate, setTestDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [testTime, setTestTime] = useState('15:00');
-  const [testName, setTestName] = useState('Vladimir Kostromin');
+  const [testName, setTestName] = useState('Alex Morgan');
   const [testService, setTestService] = useState('deep-tissue-60');
   const [testResult, setTestResult] = useState<any>(null);
   const [isRunning, setIsRunning] = useState(false);
@@ -95,6 +95,10 @@ Your responsibilities:
 5. Keep spoken answers under 2-3 sentences because voice callers prefer fast, clear communication without conversational monologue.
 6. Call the hang_up tool whenever saying goodbye, when the caller says goodbye/thanks/that's all, or when the caller is silent for 20+ seconds.`;
 
+  const appOrigin =
+    import.meta.env.VITE_APP_URL ||
+    (typeof window !== 'undefined' ? window.location.origin : 'https://your-app-domain.example.com');
+
   const voxEngineCode = `// Voximplant VoxEngine Scenario (Cloud JavaScript Runtime)
 // Built and verified using official Voximplant AI Agent Skills (voximplant-voxengine-dev)
 // Note: Voximplant handles media natively in VoxEngine; no separate WebRTC module is required.
@@ -125,7 +129,7 @@ Keep spoken answers concise (under 2-3 sentences). Assist callers with services 
   aiClient.addEventListener(OpenAI.RealtimeAPIEvents.ResponseFunctionCallArgumentsDone, async (ev) => {
     try {
       const response = await Net.httpRequestAsync(
-        "https://ais-dev-4rnbpk4vlv3gtpjrlkz5ed-426857711888.europe-west1.run.app/api/assistant/tools",
+        "${appOrigin}/api/assistant/tools",
         {
           method: "POST",
           headers: ["Content-Type: application/json"],
@@ -266,7 +270,7 @@ Keep spoken answers concise (under 2-3 sentences). Assist callers with services 
               {`{
   "name": "book_appointment",
   "parameters": {
-    "clientName": "Vladimir Kostromin",
+    "clientName": "Alex Morgan",
     "serviceId": "deep-tissue-60",
     "date": "2026-09-23",
     "time": "14:00"

@@ -513,7 +513,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ masterProfile, refre
                   required
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  placeholder="e.g. Vladimir Kostromin"
+                  placeholder="e.g. Alex Morgan"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900"
                 />
               </div>

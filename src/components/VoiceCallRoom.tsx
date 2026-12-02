@@ -69,6 +69,8 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
   const rafIdRef = useRef<number | null>(null);
 
   // Mutable refs to prevent stale closures in recognition callbacks
+  const callStateRef = useRef<'idle' | 'authorizing' | 'webrtc_handshake' | 'connected' | 'ending'>('idle');
+  const isCallActiveOrConnectingRef = useRef(false);
   const isCallConnectedRef = useRef(false);
   const isAssistantSpeakingRef = useRef(false);
   const isMutedRef = useRef(false);
@@ -76,6 +78,7 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
   const activeCallRef = useRef<CallSession | null>(null);
   const speechAccumulatorRef = useRef<string>('');
   const silenceTimerRef = useRef<any>(null);
+  const endCallFallbackTimerRef = useRef<any>(null);
 
   // 20-second Silence Watchdog
   const [silenceSeconds, setSilenceSeconds] = useState(0);
@@ -93,7 +96,10 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
   }, [activeCall]);
 
   useEffect(() => {
+    callStateRef.current = callState;
     isCallConnectedRef.current = callState === 'connected';
+    isCallActiveOrConnectingRef.current =
+      callState === 'authorizing' || callState === 'webrtc_handshake' || callState === 'connected';
   }, [callState]);
 
   useEffect(() => {
@@ -160,10 +166,15 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
   const stopAllAudioAndMicrophone = () => {
     // 1. Immediately mark call inactive so no background loop or onend can restart listening
     isCallConnectedRef.current = false;
+    isCallActiveOrConnectingRef.current = false;
     isProcessingRef.current = false;
     isAssistantSpeakingRef.current = false;
 
-    // 2. Clear silence / VAD timers
+    // 2. Clear silence / VAD / fallback timers
+    if (endCallFallbackTimerRef.current) {
+      clearTimeout(endCallFallbackTimerRef.current);
+      endCallFallbackTimerRef.current = null;
+    }
     if (silenceTimerRef.current) {
       clearTimeout(silenceTimerRef.current);
       silenceTimerRef.current = null;
@@ -256,6 +267,14 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
         return false;
       }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // If the call was cancelled or failed while awaiting mic permission, release tracks immediately
+      if (!isCallActiveOrConnectingRef.current) {
+        stream.getTracks().forEach(track => {
+          track.stop();
+          track.enabled = false;
+        });
+        return false;
+      }
       mediaStreamRef.current = stream;
       setHasMicPermission(true);
 
@@ -274,7 +293,7 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
         const dataArray = new Uint8Array(analyser.frequencyBinCount);
 
         const checkAudioVolume = () => {
-          if (!analyserRef.current || !isCallConnectedRef.current) {
+          if (!analyserRef.current || !isCallActiveOrConnectingRef.current) {
             setMicAudioLevel(0);
             return;
           }
@@ -528,10 +547,16 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
     setErrorMsg(null);
     setLastBookedApt(null);
     setCallState('authorizing');
+    callStateRef.current = 'authorizing';
+    isCallActiveOrConnectingRef.current = true;
+    const activeCount = sessionLimits?.currentActiveCalls ?? 0;
+    const maxConcurrent = sessionLimits?.maxConcurrentCalls ?? 3;
+    const usedMinutes = sessionLimits?.usedMinutesThisMonth ?? 0;
+    const quotaMinutes = sessionLimits?.monthlyQuotaMinutes ?? 500;
     setStepLogs([
       '1. POST /api/calls/start sent to server...',
-      '2. Validating IP rate limits & active concurrent lines (0/3)...',
-      '3. Checking monthly minutes quota (142/500m)...'
+      `2. Validating IP rate limits & active concurrent lines (${activeCount}/${maxConcurrent})...`,
+      `3. Checking monthly minutes quota (${usedMinutes}/${quotaMinutes}m)...`
     ]);
 
     try {
@@ -541,13 +566,15 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
       // Simulate step visual progress
       await new Promise(r => setTimeout(r, 450));
       setCallState('webrtc_handshake');
+      callStateRef.current = 'webrtc_handshake';
       setStepLogs(prev => [
         ...prev,
         `4. Server approved session! Initiating ${selectedProvider === 'voximplant' ? 'Voximplant Web SDK v5' : 'Vapi.ai RTC'} call...`,
         `5. WebRTC signaling handshake: exchange SDP & ICE candidates...`
       ]);
 
-      const response = await api.startCall(selectedProvider, '+1 (415) 890-7712');
+      const callerPhone = import.meta.env.VITE_DEFAULT_CALLER_PHONE || '+1 (415) 555-0142';
+      const response = await api.startCall(selectedProvider, callerPhone);
       
       await new Promise(r => setTimeout(r, 400));
       setStepLogs(prev => [
@@ -556,8 +583,10 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
       ]);
 
       setActiveCall(response.call);
+      activeCallRef.current = response.call;
       setSessionLimits(response.limits);
       setCallState('connected');
+      callStateRef.current = 'connected';
       isCallConnectedRef.current = true;
 
       // Speak assistant's initial greeting
@@ -569,8 +598,10 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
       }
     } catch (err: any) {
       console.error('Call initiation failed:', err);
+      stopAllAudioAndMicrophone();
       setErrorMsg(err.message || 'Call failed to start');
       setCallState('idle');
+      callStateRef.current = 'idle';
     }
   };
 
@@ -612,14 +643,20 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
         isCallConnectedRef.current = false;
         pauseListening();
 
+        const endedCallId = currentCall.id;
         speakText(result.reply, () => {
           setTimeout(() => {
-            handleEndCall();
+            if (activeCallRef.current?.id === endedCallId && callStateRef.current !== 'idle') {
+              handleEndCall();
+            }
           }, 350);
         });
         // Safety fallback timeout in case TTS does not fire or audio finishes
-        setTimeout(() => {
-          if (callState !== 'idle') {
+        if (endCallFallbackTimerRef.current) {
+          clearTimeout(endCallFallbackTimerRef.current);
+        }
+        endCallFallbackTimerRef.current = setTimeout(() => {
+          if (activeCallRef.current?.id === endedCallId && callStateRef.current !== 'idle') {
             handleEndCall();
           }
         }, 5000);
@@ -1458,7 +1495,7 @@ export const VoiceCallRoom: React.FC<VoiceCallRoomProps> = ({
                     "Do you have any 60 min deep tissue openings tomorrow afternoon?",
                     "What are your rates for hot stone massage?",
                     "Please book tomorrow at 2 PM under Sarah Jenkins",
-                    "Can I book Friday at 11:30 AM for Vladimir Kostromin?",
+                    "Can I book Friday at 11:30 AM for Alex Morgan?",
                     "Are you open on Sunday?"
                   ].map((chip, idx) => (
                     <button
